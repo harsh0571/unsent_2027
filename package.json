@@ -1,0 +1,38 @@
+{
+  "name": "unsent-2027",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "seed": "tsx scripts/seed-texts.ts",
+    "freeze": "tsx scripts/freeze-capsule.ts"
+  },
+  "dependencies": {
+    "@ai-sdk/azure": "latest",
+    "@supabase/supabase-js": "latest",
+    "@upstash/qstash": "latest",
+    "@upstash/ratelimit": "latest",
+    "@upstash/redis": "latest",
+    "ai": "latest",
+    "lucide-react": "latest",
+    "next": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "server-only": "latest",
+    "zod": "latest"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "latest",
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "dotenv": "latest",
+    "tailwindcss": "latest",
+    "tsx": "latest",
+    "typescript": "latest"
+  }
+}
