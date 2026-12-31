@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Instrument_Serif, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -24,31 +25,41 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["400", "500", "600"],
 });
 
-const appUrl = process.env.NEXT_PUBLIC_APP_URL?.trim() || "http://localhost:3000";
+const siteUrl = getSiteUrl();
+const title = "Unsent 2027 — Texts We're Not Sending Before Midnight";
+const description =
+  "Read the anonymous unsent texts people are leaving in 2026. Live presence, zero login—locks into a permanent time capsule in 24 hours.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(appUrl),
-  title: "Unsent 2027 — Texts We're Not Sending Before 2027",
-  description:
-    "An anonymous, 24-hour capsule of the texts people couldn't send before midnight. Swipe, feel, and seal it in 2026.",
+  metadataBase: new URL(siteUrl),
+  title,
+  description,
   openGraph: {
-    title: "Unsent 2027",
-    description: "Texts we're not sending before 2027.",
     type: "website",
+    url: "/",
+    siteName: "Unsent 2027",
+    title,
+    description,
+    locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Unsent 2027",
-    description: "Texts we're not sending before 2027.",
+    title,
+    description,
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 
 export const viewport: Viewport = {
+  themeColor: "#07070A",
+  colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,
   viewportFit: "cover",
-  themeColor: "#07070A",
 };
 
 export default function RootLayout({

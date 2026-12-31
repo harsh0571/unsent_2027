@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { NextRequest } from "next/server";
+import { getDisplayDomain } from "@/lib/site-url";
 
 export const dynamic = "force-dynamic";
 
@@ -32,10 +33,7 @@ export async function GET(request: NextRequest) {
   const rawLikes = Number.parseInt(sp.get("likes") ?? "0", 10);
   const likes = Number.isFinite(rawLikes) ? Math.max(0, Math.min(rawLikes, 9999999)) : 0;
 
-  const appUrl = (process.env.NEXT_PUBLIC_APP_URL?.trim() || "unsent2027.app").replace(
-    /^https?:\/\//i,
-    ""
-  );
+  const appDomain = getDisplayDomain();
   const fontSize = getBodyFontSize(body.length);
 
   return new ImageResponse(
@@ -66,6 +64,7 @@ export async function GET(request: NextRequest) {
         >
           <div
             style={{
+              display: "flex",
               fontSize: "24px",
               fontWeight: 700,
               letterSpacing: "0.26em",
@@ -73,10 +72,11 @@ export async function GET(request: NextRequest) {
               color: "#A5B4FC",
             }}
           >
-            TEXT I&apos;M NOT SENDING BEFORE 2027
+            {`TEXT I'M NOT SENDING BEFORE 2027`}
           </div>
           <div
             style={{
+              display: "flex",
               width: "96px",
               height: "2px",
               backgroundColor: "rgba(165, 180, 252, 0.35)",
@@ -111,7 +111,7 @@ export async function GET(request: NextRequest) {
               marginBottom: "52px",
             }}
           >
-            To: {to}
+            {`To: ${to}`}
           </div>
 
           {/* Message body */}
@@ -125,7 +125,7 @@ export async function GET(request: NextRequest) {
               color: "#FAFAFA",
             }}
           >
-            &ldquo;{body}&rdquo;
+            {`\u201C${body}\u201D`}
           </div>
 
           {/* City stamp + felt count */}
@@ -141,6 +141,7 @@ export async function GET(request: NextRequest) {
           >
             <div
               style={{
+                display: "flex",
                 fontSize: "26px",
                 letterSpacing: "0.08em",
                 textTransform: "uppercase",
@@ -151,12 +152,13 @@ export async function GET(request: NextRequest) {
             </div>
             <div
               style={{
+                display: "flex",
                 fontSize: "28px",
                 fontWeight: 600,
                 color: "#E0E7FF",
               }}
             >
-              🫂 {likes.toLocaleString()} {likes === 1 ? "person" : "people"} felt this
+              {`🫂 ${likes.toLocaleString()} ${likes === 1 ? "person" : "people"} felt this`}
             </div>
           </div>
         </div>
@@ -172,6 +174,7 @@ export async function GET(request: NextRequest) {
         >
           <div
             style={{
+              display: "flex",
               fontSize: "26px",
               fontWeight: 700,
               letterSpacing: "0.18em",
@@ -183,11 +186,12 @@ export async function GET(request: NextRequest) {
           </div>
           <div
             style={{
+              display: "flex",
               fontSize: "24px",
               color: "rgba(250, 250, 250, 0.42)",
             }}
           >
-            {appUrl}
+            {appDomain}
           </div>
         </div>
       </div>
@@ -196,7 +200,7 @@ export async function GET(request: NextRequest) {
       width: 1080,
       height: 1920,
       headers: {
-        "Cache-Control": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400",
+        "Cache-Control": "public, max-age=3600, s-maxage=86400",
       },
     }
   );
