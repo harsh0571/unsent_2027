@@ -28,7 +28,7 @@ const jetbrainsMono = JetBrains_Mono({
 const siteUrl = getSiteUrl();
 const title = "Unsent 2027 — Texts We're Not Sending Before Midnight";
 const description =
-  "Read the anonymous unsent texts people are leaving in 2026. Live presence, zero login—locks into a permanent time capsule in 24 hours.";
+  "Anonymous unsent texts people are leaving in 2026. Live presence, zero login—locks forever in 24 hours.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
