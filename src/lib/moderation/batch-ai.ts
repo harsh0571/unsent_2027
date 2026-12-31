@@ -40,20 +40,29 @@ export function isAzureConfigured(): boolean {
 }
 
 function getAzureModel() {
-  const resourceName = process.env.AZURE_RESOURCE_NAME?.trim();
+  const rawResource = process.env.AZURE_RESOURCE_NAME?.trim();
   const apiKey = process.env.AZURE_API_KEY?.trim();
   const deployment = process.env.AZURE_DEPLOYMENT_NAME?.trim() || "gpt-5.4-mini";
 
-  if (!resourceName || !apiKey) {
+  if (!rawResource || !apiKey) {
     throw new Error(
       "Azure AI Foundry is not configured (AZURE_RESOURCE_NAME / AZURE_API_KEY)."
     );
   }
 
-  const azure = createAzure({
-    resourceName,
-    apiKey,
-  });
+  // Support both full Azure AI Foundry endpoint URLs (e.g. https://<name>.services.ai.azure.com/openai/v1)
+  // and bare resource name labels (e.g. <name> -> https://<name>.openai.azure.com/openai/v1).
+  const isUrl =
+    rawResource.startsWith("https://") || rawResource.startsWith("http://");
+  const azure = isUrl
+    ? createAzure({
+        baseURL: rawResource.replace(/\/+$/, ""),
+        apiKey,
+      })
+    : createAzure({
+        resourceName: rawResource,
+        apiKey,
+      });
 
   return azure(deployment);
 }
