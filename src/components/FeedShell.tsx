@@ -95,6 +95,10 @@ export function FeedShell({ initialFeed }: FeedShellProps) {
     return () => clearIdleTimer();
   }, [clearIdleTimer]);
 
+  const handleCloseCompose = useCallback(() => {
+    setComposeOpen(false);
+  }, []);
+
   // Trigger "writing" status when user types inside ComposeDrawer, auto-revert after 10s idle
   const handleTyping = useCallback(() => {
     setPresenceStatus("writing");
@@ -493,7 +497,7 @@ export function FeedShell({ initialFeed }: FeedShellProps) {
 
         <ComposeDrawer
           open={composeOpen}
-          onClose={() => setComposeOpen(false)}
+          onClose={handleCloseCompose}
           onTyping={handleTyping}
           onOptimisticSubmit={handleOptimisticSubmit}
         />

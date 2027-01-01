@@ -43,6 +43,7 @@ export function ComposeDrawer({
   const [city, setCity] = useState("");
   const [tag, setTag] = useState<TextTag>("confession");
   const [error, setError] = useState<string | null>(null);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
   const recipientRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
@@ -51,14 +52,24 @@ export function ComposeDrawer({
       if (e.key === "Escape") onClose();
     };
     window.addEventListener("keydown", handleKey);
+    return () => {
+      window.removeEventListener("keydown", handleKey);
+    };
+  }, [open, onClose]);
+
+  useEffect(() => {
+    if (!open) return;
     const focusTimer = window.setTimeout(() => {
+      const active = document.activeElement;
+      if (dialogRef.current && active && dialogRef.current.contains(active)) {
+        return;
+      }
       recipientRef.current?.focus();
     }, 80);
     return () => {
-      window.removeEventListener("keydown", handleKey);
       window.clearTimeout(focusTimer);
     };
-  }, [open, onClose]);
+  }, [open]);
 
   if (!open) return null;
 
@@ -119,6 +130,7 @@ export function ComposeDrawer({
       }}
     >
       <div
+        ref={dialogRef}
         className="relative max-h-[92dvh] w-full max-w-[460px] overflow-y-auto rounded-t-[30px] border border-white/12 bg-[#0a0a10] p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-2xl shadow-black/90 sm:rounded-[30px] sm:p-6"
         style={{
           backgroundImage:
